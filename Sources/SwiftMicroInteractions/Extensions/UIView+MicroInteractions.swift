@@ -143,21 +143,24 @@ public class MicroInteractionBuilder {
 extension UIView {
     
     private struct AssociatedKeys {
-        static var microInteractionHandlers = UnsafeRawPointer(bitPattern: "microInteractionHandlers".hashValue)!
+        static var microInteractionHandlers: UInt8 = 0
     }
     
     private var microInteractionHandlers: [String: Any] {
         get {
-            return objc_getAssociatedObject(self, AssociatedKeys.microInteractionHandlers) as? [String: Any] ?? [:]
+            assert(Thread.isMainThread, "UI operations must be performed on the main thread")
+            return objc_getAssociatedObject(self, &AssociatedKeys.microInteractionHandlers) as? [String: Any] ?? [:]
         }
         set {
-            objc_setAssociatedObject(self, AssociatedKeys.microInteractionHandlers, newValue, .OBJC_ASSOCIATION_RETAIN_NONATOMIC)
+            assert(Thread.isMainThread, "UI operations must be performed on the main thread")
+            objc_setAssociatedObject(self, &AssociatedKeys.microInteractionHandlers, newValue, .OBJC_ASSOCIATION_RETAIN_NONATOMIC)
         }
     }
     
     /// Add a micro-interaction to the view
     @discardableResult
     public func addMicroInteraction(_ interaction: MicroInteraction, completion: (() -> Void)? = nil) -> MicroInteractionBuilder {
+        assert(Thread.isMainThread, "UI operations must be performed on the main thread")
         let builder = MicroInteractionBuilder(view: self, interaction: interaction)
         
         if let completion = completion {

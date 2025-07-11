@@ -54,14 +54,31 @@ public final class SoundEngine {
             return cachedPlayer
         }
         
-        // Try to load from bundle
-        guard let url = Bundle.module.url(forResource: name, withExtension: soundFileExtension) else {
+        // Try to load from bundle - supporting both SPM and other integration methods
+        var url: URL? = nil
+        
+        // First try Bundle.module for SPM
+        #if SWIFT_PACKAGE
+        url = Bundle.module.url(forResource: name, withExtension: soundFileExtension)
+        #endif
+        
+        // If not found or not using SPM, try the bundle of this class
+        if url == nil {
+            url = Bundle(for: type(of: self)).url(forResource: name, withExtension: soundFileExtension)
+        }
+        
+        // If still not found, try main bundle
+        if url == nil {
+            url = Bundle.main.url(forResource: name, withExtension: soundFileExtension)
+        }
+        
+        guard let soundURL = url else {
             // Try system sounds as fallback
             return loadSystemSound(for: name)
         }
         
         do {
-            let player = try AVAudioPlayer(contentsOf: url)
+            let player = try AVAudioPlayer(contentsOf: soundURL)
             player.prepareToPlay()
             
             // Cache the player

@@ -10,15 +10,17 @@ import UIKit
 extension UIControl {
     
     private struct AssociatedKeys {
-        static var microInteractionTargets = UnsafeRawPointer(bitPattern: "microInteractionTargets".hashValue)!
+        static var microInteractionTargets: UInt8 = 0
     }
     
     private var microInteractionTargets: [UInt: MicroInteractionTarget] {
         get {
-            return objc_getAssociatedObject(self, AssociatedKeys.microInteractionTargets) as? [UInt: MicroInteractionTarget] ?? [:]
+            assert(Thread.isMainThread, "UI operations must be performed on the main thread")
+            return objc_getAssociatedObject(self, &AssociatedKeys.microInteractionTargets) as? [UInt: MicroInteractionTarget] ?? [:]
         }
         set {
-            objc_setAssociatedObject(self, AssociatedKeys.microInteractionTargets, newValue, .OBJC_ASSOCIATION_RETAIN_NONATOMIC)
+            assert(Thread.isMainThread, "UI operations must be performed on the main thread")
+            objc_setAssociatedObject(self, &AssociatedKeys.microInteractionTargets, newValue, .OBJC_ASSOCIATION_RETAIN_NONATOMIC)
         }
     }
     
