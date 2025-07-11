@@ -100,7 +100,7 @@ final class SwiftMicroInteractionsTests: XCTestCase {
                 completionCalled = true
                 expectation.fulfill()
             }
-        }
+        }.execute()
         
         waitForExpectations(timeout: 1.0, handler: nil)
     }
@@ -240,6 +240,25 @@ final class SwiftMicroInteractionsTests: XCTestCase {
         waitForExpectations(timeout: 1.0) { _ in
             XCTAssertEqual(capturedInteraction?.name, "success")
         }
+    }
+    
+    func testAnalyticsHandlerRemoval() {
+        var called = false
+        
+        SwiftMicroInteractions.setAnalyticsHandler { _ in
+            called = true
+        }
+        
+        // Remove handler
+        SwiftMicroInteractions.setAnalyticsHandler(nil)
+        
+        let view = UIView()
+        view.triggerMicroInteraction(.success)
+        
+        // Give some time for potential async execution
+        RunLoop.current.run(until: Date().addingTimeInterval(0.1))
+        
+        XCTAssertFalse(called, "Analytics should not be called after removal")
     }
     
     // MARK: - Haptic Support Tests

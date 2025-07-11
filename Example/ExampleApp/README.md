@@ -1,6 +1,6 @@
 # SwiftMicroInteractions Example App
 
-This example app demonstrates all the features of the SwiftMicroInteractions library.
+This example app demonstrates all the features of the SwiftMicroInteractions library (v1.0.1).
 
 ## Features Demonstrated
 

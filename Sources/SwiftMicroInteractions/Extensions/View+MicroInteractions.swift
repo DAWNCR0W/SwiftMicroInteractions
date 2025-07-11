@@ -68,6 +68,15 @@ public struct MicroInteractionModifier: ViewModifier {
                     }
                 }
             }
+            .onDisappear {
+                if trigger == .onDisappear && isEnabled && condition() {
+                    // For onDisappear, we can trigger haptic and sound feedback
+                    // but animations won't be visible as the view is being removed
+                    HapticEngine.shared.generateFeedback(for: interaction)
+                    SoundEngine.shared.playSound(for: interaction)
+                    onCompletion?()
+                }
+            }
     }
 }
 
@@ -187,11 +196,9 @@ struct MicroInteractionView: UIViewRepresentable {
         }
         
         deinit {
-            if parent.trigger == .onDisappear {
-                // Create a temporary view for the disappear animation
-                let view = UIView()
-                parent.executeInteraction(on: view)
-            }
+            // Note: onDisappear animations are challenging in SwiftUI due to view lifecycle.
+            // The animation would not be visible as the view is already being removed.
+            // Consider using onDisappear modifier with manual trigger instead.
         }
     }
 }
