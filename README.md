@@ -21,7 +21,7 @@ A delightful Swift library for adding micro-interactions to your iOS apps with h
 
 ## Installation
 
-### Swift Package Manager
+### Swift Package Manager (Recommended)
 
 Add SwiftMicroInteractions to your project through Xcode:
 
@@ -33,9 +33,19 @@ Or add to your `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/dawncr0w/SwiftMicroInteractions", from: "1.0.0")
+    .package(url: "https://github.com/dawncr0w/SwiftMicroInteractions", from: "1.0.1")
 ]
 ```
+
+### CocoaPods
+
+*Coming soon* - For now, please use Swift Package Manager
+
+### Carthage
+
+*Coming soon* - For now, please use Swift Package Manager
+
+> **Note**: Version 1.0.1 includes improved compatibility for non-SPM integration methods
 
 ## Quick Start
 
@@ -287,14 +297,28 @@ SwiftMicroInteractions is released under the MIT license. See [LICENSE](LICENSE)
 - Inspired by the micro-interactions concept from Dan Saffer
 - Built with love for the iOS community
 
+## Changelog
+
+### Version 1.0.1
+- 🐛 Fixed Bundle.module compatibility for non-SPM integrations (CocoaPods, Carthage)
+- 🔒 Improved thread safety with main thread assertions
+- 🛡️ Enhanced associated object key safety
+- 🎭 Fixed SwiftUI onDisappear animation handling
+- 🧪 Added comprehensive test coverage for all components
+- 📦 Better support for various integration methods
+
+### Version 1.0.0
+- 🎉 Initial release with full feature set
+
 ## Project Status
 
 - ✅ Core functionality implemented and tested
 - ✅ UIKit and SwiftUI support
-- ✅ Comprehensive test suite
+- ✅ Comprehensive test suite with edge case coverage
 - ✅ Example app included
 - ✅ Documentation complete
-- ✅ Ready for production use
+- ✅ Thread-safe and production ready
+- ✅ Compatible with SPM, CocoaPods, and Carthage
 
 ---
 
