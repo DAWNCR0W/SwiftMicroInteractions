@@ -72,11 +72,25 @@ public struct MicroInteractionModifier: ViewModifier {
                 if trigger == .onDisappear && isEnabled && condition() {
                     // For onDisappear, we can trigger haptic and sound feedback
                     // but animations won't be visible as the view is being removed
-                    HapticEngine.shared.generateFeedback(for: interaction)
-                    SoundEngine.shared.playSound(for: interaction)
+                    playFeedback(for: interaction.feedbackType)
                     onCompletion?()
                 }
             }
+    }
+
+    private func playFeedback(for feedbackType: FeedbackType) {
+        switch feedbackType {
+        case .haptic(let style):
+            HapticEngine.shared.play(style)
+        case .sound(let style):
+            SoundEngine.shared.play(style)
+        case .animation:
+            break // Animations not possible on disappear
+        case .combined(let types):
+            for type in types {
+                playFeedback(for: type)
+            }
+        }
     }
 }
 
